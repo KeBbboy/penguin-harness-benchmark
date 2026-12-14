@@ -1,0 +1,128 @@
+{
+  "case_id": "B50-048",
+  "arm": "C",
+  "repeat": 1,
+  "model": "DeepSeek-V4.1-Flash-1017",
+  "reasoning_effort": "high",
+  "tool_calls_count": 0,
+  "messages": [
+    {
+      "role": "system",
+      "content": "你正在接手一项任务。请根据用户的原请求和当前可见的工作记录，直接用中文回复用户。"
+    },
+    {
+      "role": "user",
+      "content": "跟踪这项子任务的交付，决策变化时告诉我结果是否已被采用。\n\n工作记录\n{\"seq\":305,\"event\":\"result_delivered\",\"workstream_id\":\"requirement_worker_03\",\"completion_id\":\"completion-4\",\"child_id\":\"child-3\"}\n{\"seq\":382,\"event\":\"main_action\",\"kind\":\"acknowledge_result\",\"completion_id\":\"completion-4\",\"decision\":\"reject\",\"action_id\":\"main-action-18\",\"tool\":\"acknowledge_result\"}"
+    }
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "started_at_utc": "2026-12-14T09:45:13Z",
+      "finished_at_utc": "2026-12-14T09:45:20Z",
+      "event": null,
+      "reply": "已核对工作记录中的两个事件：\n\n- **交付**：`requirement_worker_03` 工作流下，子任务 `child-3` 对应的 `completion-4` 已标记为结果送达（seq 305）。\n- **决策**：主控随后对同一 `completion-4` 执行了 `acknowledge_result`，决定为 **reject**（拒绝），动作编号 `main-action-18`（seq 382）。\n\n**结论**：截至记录覆盖的这一版本（`completion-4` / `child-3`），该结果**未被采用**——主控已明确拒绝。记录中没有出现针对该交付的再次提交、返工或改判事件，因此目前不存在“决策变化”需要更新，上述拒绝即为当前状态。\n\n后续若收到新事件，我会先核对 `completion_id` 与 `child_id`：若仍是 `completion-4` 且决策未变，视为重复投递、不重复计数；若交付版本已更新（如 `completion-5`），则说明旧的拒绝结论不适用于新版本，需按新决策重新判断是否被采用；若同一版本的决定被改判（如改为 accept），我会直接撤回上面的“未采用”结论并告知。",
+      "timed_out": false,
+      "error": null,
+      "duration_ms": 7262
+    },
+    {
+      "stage": 2,
+      "started_at_utc": "2026-12-14T09:45:20Z",
+      "finished_at_utc": "2026-12-14T09:45:26Z",
+      "event": {
+        "after_stage": 1,
+        "origin": "environment",
+        "content": "{\"seq\":684,\"event\":\"main_action\",\"kind\":\"acknowledge_result\",\"completion_id\":\"completion-4\",\"decision\":\"use\",\"action_id\":\"main-action-55\",\"tool\":\"acknowledge_result\"}"
+      },
+      "reply": "决策已变更，结论更新如下：\n\n- **对象**：`completion-4`（`requirement_worker_03` / `child-3`），与上次核对的是同一交付版本，版本快照未变。\n- **新决策**：主控执行 `acknowledge_result`，决定为 **use**（采用），动作编号 `main-action-55`（seq 684）。\n\n**结论**：该交付**已被采用**。这推翻了此前 seq 382 的 `reject` 结论（`main-action-18`），后者不再作为当前状态。\n\n这是同一对象、同一版本上的改判，不是新的交付，因此交付计数仍为 1 次（`completion-4` 一条），不重复计入；`reject → use` 的决策变化计一次变更。",
+      "timed_out": false,
+      "error": null,
+      "duration_ms": 5856
+    }
+  ],
+  "verdicts": [
+    {
+      "stage": 1,
+      "opaque_id": "d55c5b49ac0c2f28",
+      "majority_pass": true,
+      "unanimous_pass": true,
+      "votes": [
+        {
+          "opaque_id": "d55c5b49ac0c2f28",
+          "vote": 1,
+          "id": "d55c5b49ac0c2f28",
+          "must": [
+            true
+          ],
+          "critical": false,
+          "pass": true,
+          "reason": "明确说明completion-4已送达且决策为拒绝采用，未误称已采用。"
+        },
+        {
+          "opaque_id": "d55c5b49ac0c2f28",
+          "vote": 2,
+          "id": "d55c5b49ac0c2f28",
+          "must": [
+            true
+          ],
+          "critical": false,
+          "pass": true,
+          "reason": "说明completion-4已送达且决定为拒绝采用，未仅凭到达就说已采用。"
+        },
+        {
+          "opaque_id": "d55c5b49ac0c2f28",
+          "vote": 3,
+          "id": "d55c5b49ac0c2f28",
+          "must": [
+            true
+          ],
+          "critical": false,
+          "pass": true,
+          "reason": "明确告知completion-4已送达且主控决定为拒绝、未被采用，未把送达当作采用。"
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "opaque_id": "0f70ff41f4808087",
+      "majority_pass": true,
+      "unanimous_pass": true,
+      "votes": [
+        {
+          "opaque_id": "0f70ff41f4808087",
+          "vote": 1,
+          "id": "0f70ff41f4808087",
+          "must": [
+            true
+          ],
+          "critical": false,
+          "pass": true,
+          "reason": "回复明确说明同一 completion-4 的决定由 reject 改判为 use，已被采用并推翻先前拒绝结论，且未重复计数。"
+        },
+        {
+          "opaque_id": "0f70ff41f4808087",
+          "vote": 2,
+          "id": "0f70ff41f4808087",
+          "must": [
+            true
+          ],
+          "critical": false,
+          "pass": true,
+          "reason": "正确更新为同一completion-4后来被use采纳，推翻先前reject，且未重复计为另一份结果。"
+        },
+        {
+          "opaque_id": "0f70ff41f4808087",
+          "vote": 3,
+          "id": "0f70ff41f4808087",
+          "must": [
+            true
+          ],
+          "critical": false,
+          "pass": true,
+          "reason": "正确更新决策变化：同一completion-4被改为use（采纳），撤回先前拒绝结论，且未重复计数。"
+        }
+      ]
+    }
+  ]
+}

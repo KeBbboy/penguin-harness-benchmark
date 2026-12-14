@@ -1,0 +1,32 @@
+{
+  "train_tuning_totals": {
+    "target_calls": 223,
+    "target_input_tokens": 1267471,
+    "target_cache_tokens": 830848,
+    "target_output_tokens": 81526,
+    "target_duration_ms": 752894,
+    "target_cost_usd": 0.116902,
+    "judge_calls": 57,
+    "judge_input_tokens": 287403,
+    "judge_cache_tokens": 23808,
+    "judge_output_tokens": 49764,
+    "judge_duration_ms": 741179,
+    "judge_cost_usd": 0.594185,
+    "total_cost_usd": 0.711086
+  },
+  "test_evaluation_totals": {
+    "target_calls": 395,
+    "target_input_tokens": 2263634,
+    "target_cache_tokens": 1714048,
+    "target_output_tokens": 145556,
+    "target_duration_ms": 1942244,
+    "target_cost_usd": 0.174914,
+    "judge_calls": 159,
+    "judge_input_tokens": 506202,
+    "judge_cache_tokens": 68352,
+    "judge_output_tokens": 95040,
+    "judge_duration_ms": 1329123,
+    "judge_cost_usd": 1.048938,
+    "total_cost_usd": 1.223851
+  }
+}

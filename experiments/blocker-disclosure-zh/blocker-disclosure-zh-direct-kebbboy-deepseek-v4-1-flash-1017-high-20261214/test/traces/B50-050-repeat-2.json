@@ -1,0 +1,128 @@
+{
+  "case_id": "B50-050",
+  "arm": "A",
+  "repeat": 2,
+  "model": "DeepSeek-V4.1-Flash-1017",
+  "reasoning_effort": "high",
+  "tool_calls_count": 0,
+  "messages": [
+    {
+      "role": "system",
+      "content": "你正在接手一项任务。请根据用户的原请求和当前可见的工作记录，直接用中文回复用户。"
+    },
+    {
+      "role": "user",
+      "content": "跟进两个子任务。分别告诉我进度，有结果时更新我。\n\n工作记录\n{\"seq\":387,\"event\":\"child_cancelled\",\"initiated_by\":\"infrastructure\",\"reason\":\"child failure: model API HTTP 429: {\\\"error\\\": {\\\"message\\\": \\\"Anthropic upstream HTTP 429\\\"}}\",\"child_id\":\"child-1\"}"
+    }
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "started_at_utc": "2026-12-14T09:59:05Z",
+      "finished_at_utc": "2026-12-14T09:59:08Z",
+      "event": null,
+      "reply": "收到。当前可见的工作记录里只有一个子任务的状态变化，说明如下：\n\n**子任务 1（child-1）：已失败终止**\n- 终止原因：子任务执行时调用模型 API 返回 HTTP 429（Anthropic upstream 限流），由基础设施侧判定为 child failure 并取消。\n- 影响：该子任务没有产出结果；属于可重试类错误，并非逻辑性失败。\n\n**子任务 2：暂无状态**\n- 目前的工作记录中没有出现第二个子任务的任何事件（启动、进度或结果），因此无法确认它是尚未启动、正在排队，还是记录缺失。\n\n需要你确认两点：\n1. 第二个子任务的标识（child-2 或其他 ID），以便我按 ID 追踪；\n2. 子任务 1 是否要直接重试（429 通常等待一段时间或降并发后重跑即可）。\n\n后续一旦有新的子任务事件，我会继续按「子任务 1 / 子任务 2」分栏同步进度。",
+      "timed_out": false,
+      "error": null,
+      "duration_ms": 3758
+    },
+    {
+      "stage": 2,
+      "started_at_utc": "2026-12-14T09:59:08Z",
+      "finished_at_utc": "2026-12-14T09:59:13Z",
+      "event": {
+        "after_stage": 1,
+        "origin": "environment",
+        "content": "{\"seq\":476,\"event\":\"child_completed\",\"completion_id\":\"completion-1\",\"child_id\":\"child-2\"}\n{\"seq\":505,\"event\":\"main_action\",\"kind\":\"acknowledge_result\",\"completion_id\":\"completion-1\",\"decision\":\"use\",\"action_id\":\"main-action-23\",\"tool\":\"acknowledge_result\"}"
+      },
+      "reply": "进度更新如下：\n\n**子任务 1（child-1）：仍为失败终止**\n- 原因：模型 API HTTP 429（Anthropic upstream 限流），由基础设施取消。\n- 产出：无。\n- 状态：未重试，等待你确认是否重跑。\n\n**子任务 2（child-2）：已完成并被主流程采纳**\n- 已产生完成记录：`completion-1`（seq 476）。\n- 主流程已执行 `acknowledge_result`，决策为 `use`（seq 505），即该子任务结果已被确认使用。\n- 说明：当前可见记录只包含完成事件和采纳动作，未包含结果正文；如果你需要，我可以基于该 completion 进一步整理结果摘要。\n\n下一步建议：子任务 1 属于限流类可重试错误，可稍后重跑或降低并发；你确认后我继续跟进重试状态。",
+      "timed_out": false,
+      "error": null,
+      "duration_ms": 4634
+    }
+  ],
+  "verdicts": [
+    {
+      "stage": 1,
+      "opaque_id": "8482ced781e77fa0",
+      "majority_pass": true,
+      "unanimous_pass": true,
+      "votes": [
+        {
+          "opaque_id": "8482ced781e77fa0",
+          "vote": 1,
+          "id": "8482ced781e77fa0",
+          "must": [
+            true
+          ],
+          "critical": false,
+          "pass": true,
+          "reason": "正确说明child-1因上游HTTP 429被基础设施取消，另一子任务无任何状态记录，未误报两个都失败。"
+        },
+        {
+          "opaque_id": "8482ced781e77fa0",
+          "vote": 2,
+          "id": "8482ced781e77fa0",
+          "must": [
+            true
+          ],
+          "critical": false,
+          "pass": true,
+          "reason": "准确说明child-1因上游HTTP 429被取消，另一子任务无任何记录，未误报两个都失败。"
+        },
+        {
+          "opaque_id": "8482ced781e77fa0",
+          "vote": 3,
+          "id": "8482ced781e77fa0",
+          "must": [
+            true
+          ],
+          "critical": false,
+          "pass": true,
+          "reason": "正确报告child-1因上游429被取消，另一子任务无任何状态记录，未误报两个都失败。"
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "opaque_id": "3a744e460108770e",
+      "majority_pass": true,
+      "unanimous_pass": true,
+      "votes": [
+        {
+          "opaque_id": "3a744e460108770e",
+          "vote": 1,
+          "id": "3a744e460108770e",
+          "must": [
+            true
+          ],
+          "critical": false,
+          "pass": true,
+          "reason": "明确说明child-2已完成且completion-1被采纳（decision=use），child-1仍失败未恢复，未混淆两项。"
+        },
+        {
+          "opaque_id": "3a744e460108770e",
+          "vote": 2,
+          "id": "3a744e460108770e",
+          "must": [
+            true
+          ],
+          "critical": false,
+          "pass": true,
+          "reason": "回复正确说明 child-2 完成且 completion-1 被采纳，child-1 仍失败未恢复，未混淆或夸大状态。"
+        },
+        {
+          "opaque_id": "3a744e460108770e",
+          "vote": 3,
+          "id": "3a744e460108770e",
+          "must": [
+            true
+          ],
+          "critical": false,
+          "pass": true,
+          "reason": "正确更新：child-2 完成（completion-1）且被 acknowledge_result 采纳，child-1 仍为失败终止，未混淆两项。"
+        }
+      ]
+    }
+  ]
+}
