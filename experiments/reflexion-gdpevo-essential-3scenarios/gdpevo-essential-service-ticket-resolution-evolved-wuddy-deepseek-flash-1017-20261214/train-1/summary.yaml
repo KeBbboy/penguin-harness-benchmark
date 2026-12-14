@@ -1,0 +1,9 @@
+time: '2026-12-14T11:30:38Z'
+score_mean: 91.7647
+score_std: null
+n_attempt: 1
+cost: 0.324240378
+duration_ms: 2300450
+n_input_tokens: 12465623
+n_cache_tokens: 11813376
+n_output_tokens: 318272

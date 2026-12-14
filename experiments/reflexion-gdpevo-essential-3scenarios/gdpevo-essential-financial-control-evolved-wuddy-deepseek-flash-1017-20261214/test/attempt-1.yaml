@@ -1,0 +1,50 @@
+- source:
+  - benchmark_id: penguinharness-benchmark-gdpevo-essential-financial-control-test
+    task_id: CASE-001-financial-control-test-001
+  time: '2026-12-14T16:14:01Z'
+  score: 43.75
+  cost: 0.022223166
+  duration_ms: 149417
+  n_input_tokens: 605521
+  n_cache_tokens: 572672
+  n_output_tokens: 25963
+- source:
+  - benchmark_id: penguinharness-benchmark-gdpevo-essential-financial-control-test
+    task_id: CASE-002-financial-control-test-002
+  time: '2026-12-14T16:16:53Z'
+  score: 58.82352941176471
+  cost: 0.01701609
+  duration_ms: 129014
+  n_input_tokens: 233119
+  n_cache_tokens: 209280
+  n_output_tokens: 21354
+- source:
+  - benchmark_id: penguinharness-benchmark-gdpevo-essential-financial-control-test
+    task_id: CASE-003-financial-control-test-003
+  time: '2026-12-14T16:21:03Z'
+  score: 58.82352941176471
+  cost: 0.030022452
+  duration_ms: 207812
+  n_input_tokens: 627886
+  n_cache_tokens: 595584
+  n_output_tokens: 38984
+- source:
+  - benchmark_id: penguinharness-benchmark-gdpevo-essential-financial-control-test
+    task_id: CASE-004-financial-control-test-004
+  time: '2026-12-14T16:24:37Z'
+  score: 16.666666666666664
+  cost: 0.025735932
+  duration_ms: 171179
+  n_input_tokens: 906646
+  n_cache_tokens: 866944
+  n_output_tokens: 28633
+- source:
+  - benchmark_id: penguinharness-benchmark-gdpevo-essential-financial-control-test
+    task_id: CASE-005-financial-control-test-005
+  time: '2026-12-14T16:29:53Z'
+  score: 57.14285714285714
+  cost: 0.040382832
+  duration_ms: 272731
+  n_input_tokens: 1574648
+  n_cache_tokens: 1535744
+  n_output_tokens: 49900

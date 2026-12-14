@@ -1,0 +1,30 @@
+leaderboard_id: reflexion-gdpevo-essential-3scenarios
+status: draft
+title: 'Reflexion: GDPEVO Essential (3 Scenarios)'
+title_zh: "Reflexion\uFF1AGDPEVO Essential\uFF083 \u573A\u666F\u5B50\u96C6\uFF09"
+author:
+  name: KeBbboy
+  homepage: https://github.com/KeBbboy
+values:
+- op: mean
+  args:
+  - experiment_id: gdpevo-essential-coverage-review-evolved-wuddy-deepseek-flash-1017-20261214
+    phase: test
+    metric: score_mean
+  - experiment_id: gdpevo-essential-service-ticket-resolution-evolved-wuddy-deepseek-flash-1017-20261214
+    phase: test
+    metric: score_mean
+  - experiment_id: gdpevo-essential-financial-control-evolved-wuddy-deepseek-flash-1017-20261214
+    phase: test
+    metric: score_mean
+- op: mean
+  args:
+  - experiment_id: gdpevo-essential-coverage-review-baseline-wuddy-deepseek-flash-1017-20261214
+    phase: test
+    metric: score_mean
+  - experiment_id: gdpevo-essential-service-ticket-resolution-baseline-wuddy-deepseek-flash-1017-20261214
+    phase: test
+    metric: score_mean
+  - experiment_id: gdpevo-essential-financial-control-baseline-wuddy-deepseek-flash-1017-20261214
+    phase: test
+    metric: score_mean
