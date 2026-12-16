@@ -8,9 +8,7 @@ harness_setting:
   adapter_commit: f6e09be9f30e98655ebd670d1e1c3b80ada05c1f
   harbor_version: 0.23.0
   model_api_name: cn:deepseek-v4.1-flash
-  model_catalog_description: "[x0.11 credit] \u5DF2\u66F4\u65B0\u81F3 V4.1-Flash-1017\u6700\
-    \u65B0\u7248\uFF0C\u652F\u63011M\u4E0A\u4E0B\u6587\u7A97\u53E3\uFF0C\u539F\u751F\
-    \u591A\u6A21\u6001"
+  model_catalog_description: '[x0.11 credit] 已更新至 V4.1-Flash-1017最新版，支持1M上下文窗口，原生多模态'
   model_catalog_checked_at: '2026-12-14T09:42:51Z'
   max_turns: -1
   test_budget_seconds_per_task: 14400
@@ -35,6 +33,18 @@ harness_setting:
     started)
   - 'Paused per coordinator #37 sequential Wuddy schedule (stopped mid-Trial-2; will
     rerun cleanly on via queuing proxy)'
+  train_state_tar_path: states/train-state-coverage-review.tar.gz
+  train_state_sha256: 1ffb3d80cb6cd1e6131e94527458d0b5928c860d73dd23ccd3255a6594e8d7a1
+  frozen_state_tar_path: states/evolved-state-coverage-review.tar.gz
+  trace_paths:
+    train_memory_trace: traces/train-memory-trace.jsonl
+    test_memory_reads: traces/test-memory-reads.jsonl
+  memory_state_vs_baseline: identical_empty_h0
+  attribution_note: Retains empty H_0 seed buffer (v1 tied v2 at 93.4199 and exceeded
+    v3 at 91.7533; earliest kept per reflexion-rsi-toolkit tie-break). Memory content
+    is byte-identical to baseline-state.tar.gz (reflections.md SHA-256 79e6b9e2...).
+    Measured +3.33 test delta (54.33 -> 57.67) is retained per protocol but reflects
+    run-to-run variance and must not be attributed to reflection-memory improvement.
 model_name: DeepSeek-V4.1-Flash-1017
 model_provider: workbuddy
 thinking_level: max
