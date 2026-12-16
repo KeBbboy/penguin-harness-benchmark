@@ -29,7 +29,7 @@ EXPECTED_ARCHIVE_SHA256 = {
     "baseline-state.tar.gz": "6378640b898b5ff261ac7ee6e6d1c7ff937288a12642ae0ca074c27248240056",
     "evolved-state-coverage-review.tar.gz": "6a8d495b7045c8bda33ccbb8a9bc28fb115179b31f7040ec34fd91edd6d2bc2c",
     "evolved-state-service-ticket-resolution.tar.gz": "539e3de8c7fcd37c40871752d8f7b64cecfeb28a35a46ee42c71108574454fb1",
-    "evolved-state-financial-control.tar.gz": "af3a26b9711a8bca4eee3b9c3fbeccf3c07b124db1158a8c05da2db42ce65be9",
+    "evolved-state-financial-control.tar.gz": "3bc24cde6d564a8a156be2454036b1ba6d1325e367feb84616692a5365102b7e",
     "train-state-coverage-review.tar.gz": "1ffb3d80cb6cd1e6131e94527458d0b5928c860d73dd23ccd3255a6594e8d7a1",
     "train-state-service-ticket-resolution.tar.gz": "21367914babb858ffdf7d788f977f08a5f58ae0e98a11fdcf13916e278f92987",
     "train-state-financial-control.tar.gz": "b1ed30ddd0bb9e47a342565bea3e32078e7a4faffa31fe5e5d05b8e04c30f689",
@@ -140,10 +140,29 @@ def cmd_verify(_args: argparse.Namespace) -> None:
                     raise SystemExit(f"Trace buffer SHA mismatch in {trace_path} {row['task_id']}: {out_sha} != {refl_sha}")
                 verified_test_traces += 1
 
+    fc_ver_path = (
+        HERE
+        / "gdpevo-essential-financial-control-evolved-wuddy-deepseek-flash-1017-20261214"
+        / "traces"
+        / "train-round3-fixed-v3-verification.jsonl"
+    )
+    ver_rows = [json.loads(ln) for ln in fc_ver_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    ver_trials = [r for r in ver_rows if r.get("event") == "train_round3_fixed_v3_verification"]
+    if len(ver_trials) != 3:
+        raise SystemExit(f"Expected 3 fixed-v3 verification trials in {fc_ver_path}, got {len(ver_trials)}")
+    for row in ver_trials:
+        if not row["reflections_read"]["output"]["exact_match_expected"]:
+            raise SystemExit(f"Fixed-v3 verification buffer mismatch in rep {row['attempt']}")
+        if row["reflections_read"]["output"]["sha256"] != "b5720c097e595fd367e7d2d88b9ac90075b30bcbd918c7643ef8b45633b8c1a7":
+            raise SystemExit(f"Unexpected v3 buffer SHA in rep {row['attempt']}")
+        if row.get("buffer_edits_by_agent") != 0:
+            raise SystemExit(f"Unexpected buffer edits in rep {row['attempt']}")
+
     print(
         f"OK: verified {verified_tars} state tarball entries (matching recorded SHA-256s), "
         f"399-byte SKILL.md stubs, coverage-review == baseline H_0 content parity, "
-        f"and {verified_test_traces}/90 test memory-read trace records."
+        f"{verified_test_traces}/90 test memory-read trace records, "
+        f"and {len(ver_trials)}/3 fixed-v3 Round 3 train_005 re-verification records."
     )
 
 

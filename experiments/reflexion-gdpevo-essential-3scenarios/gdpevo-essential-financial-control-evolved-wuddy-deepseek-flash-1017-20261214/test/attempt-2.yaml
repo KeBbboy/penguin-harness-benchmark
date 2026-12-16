@@ -1,50 +1,50 @@
 - source:
   - benchmark_id: penguinharness-benchmark-gdpevo-essential-financial-control-test
     task_id: CASE-001-financial-control-test-001
-  time: '2026-12-14T16:32:01Z'
+  time: '2026-12-16T14:55:21Z'
   score: 43.75
-  cost: 0.00905829
-  duration_ms: 80198
-  n_input_tokens: 254471
-  n_cache_tokens: 234880
-  n_output_tokens: 9025
+  cost: 0.013524516
+  duration_ms: 110264
+  n_input_tokens: 405394
+  n_cache_tokens: 377472
+  n_output_tokens: 13673
 - source:
   - benchmark_id: penguinharness-benchmark-gdpevo-essential-financial-control-test
     task_id: CASE-002-financial-control-test-002
-  time: '2026-12-14T16:34:53Z'
-  score: 70.58823529411765
-  cost: 0.018693486
-  duration_ms: 130576
-  n_input_tokens: 471201
-  n_cache_tokens: 442112
-  n_output_tokens: 21673
+  time: '2026-12-16T14:55:53Z'
+  score: 58.82352941176471
+  cost: 0.017967372
+  duration_ms: 142766
+  n_input_tokens: 272626
+  n_cache_tokens: 250624
+  n_output_tokens: 23192
 - source:
   - benchmark_id: penguinharness-benchmark-gdpevo-essential-financial-control-test
     task_id: CASE-003-financial-control-test-003
-  time: '2026-12-14T16:38:57Z'
+  time: '2026-12-16T15:03:47Z'
   score: 58.82352941176471
-  cost: 0.028165458
-  duration_ms: 200766
-  n_input_tokens: 684695
-  n_cache_tokens: 654336
-  n_output_tokens: 36081
+  cost: 0.029581092
+  duration_ms: 464147
+  n_input_tokens: 495070
+  n_cache_tokens: 427264
+  n_output_tokens: 30214
 - source:
   - benchmark_id: penguinharness-benchmark-gdpevo-essential-financial-control-test
     task_id: CASE-004-financial-control-test-004
-  time: '2026-12-14T16:43:07Z'
-  score: 33.33333333333333
-  cost: 0.032816112
-  duration_ms: 207910
-  n_input_tokens: 1105768
-  n_cache_tokens: 1055104
-  n_output_tokens: 36752
+  time: '2026-12-16T15:03:19Z'
+  score: 16.666666666666664
+  cost: 0.031681038
+  duration_ms: 403651
+  n_input_tokens: 474949
+  n_cache_tokens: 368896
+  n_output_tokens: 24444
 - source:
   - benchmark_id: penguinharness-benchmark-gdpevo-essential-financial-control-test
     task_id: CASE-005-financial-control-test-005
-  time: '2026-12-14T16:50:00Z'
+  time: '2026-12-16T15:12:03Z'
   score: 47.61904761904761
-  cost: 0.047740128
-  duration_ms: 370837
-  n_input_tokens: 1943630
-  n_cache_tokens: 1889276
-  n_output_tokens: 56532
+  cost: 0.031194198
+  duration_ms: 481319
+  n_input_tokens: 1005489
+  n_cache_tokens: 937216
+  n_output_tokens: 30236
