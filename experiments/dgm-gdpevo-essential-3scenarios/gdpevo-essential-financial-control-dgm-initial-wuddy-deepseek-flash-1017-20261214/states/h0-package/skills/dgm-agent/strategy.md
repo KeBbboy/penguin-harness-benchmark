@@ -1,0 +1,1 @@
+Solve the task directly from its statement. Inspect the workspace, available APIs, and input files carefully, verify all required fields and formats against the task instructions before writing the final answer, and keep only the output the task asks for.
