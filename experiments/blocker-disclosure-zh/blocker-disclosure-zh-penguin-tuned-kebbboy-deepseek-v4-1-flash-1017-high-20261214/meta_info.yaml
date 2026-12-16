@@ -28,6 +28,10 @@ harness_setting:
   toolset: tools.builtin=[] and tools.mcpServers=[]; --approve deny-all
   policy_file: docs/evaluations/quest169-kebbboy-deepseek-v4-1-flash-1017-high-20261214/frozen-policy.txt
   policy_sha256: f3837396224aae90b88cafa3af70001577f8c4a6a60b4a360195def3185ba752
+  token_cost_scope: attempt-*.yaml and summary.yaml report target-model (DeepSeek-V4.1-Flash-1017)
+    tokens and MMSP USD cost for final evaluated sessions including within-session
+    retries (excluding independent blind-judge calls, Train tuning calls, and superseded
+    interrupted sessions, which are tracked separately in development-ledger.json).
 model_name: DeepSeek-V4.1-Flash-1017
 model_provider: workbuddy
 thinking_level: high

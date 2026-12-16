@@ -26,6 +26,10 @@ harness_setting:
     cached_input: 0.003
     output: 0.6
   toolset: tools.builtin=[] and tools.mcpServers=[]; --approve deny-all
+  token_cost_scope: attempt-*.yaml and summary.yaml report target-model (DeepSeek-V4.1-Flash-1017)
+    tokens and MMSP USD cost for final evaluated sessions including within-session
+    retries (excluding independent blind-judge calls, Train tuning calls, and superseded
+    interrupted sessions, which are tracked separately in development-ledger.json).
 model_name: DeepSeek-V4.1-Flash-1017
 model_provider: workbuddy
 thinking_level: high

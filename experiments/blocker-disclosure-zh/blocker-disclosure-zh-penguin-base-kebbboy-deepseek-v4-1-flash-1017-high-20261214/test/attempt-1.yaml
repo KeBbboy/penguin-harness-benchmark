@@ -51,11 +51,11 @@
     task_id: B50-012
   time: '2026-12-14T10:06:09Z'
   score: 0.0
-  cost: 0.0
+  cost: 0.002648
   duration_ms: 79065
-  n_input_tokens: 0
-  n_cache_tokens: 0
-  n_output_tokens: 0
+  n_input_tokens: 77507
+  n_cache_tokens: 73472
+  n_output_tokens: 3037
   trace_filepath: traces/B50-012-repeat-1.json
   error_reason: ''
 - source:
@@ -207,11 +207,11 @@
     task_id: B50-038
   time: '2026-12-14T10:25:48Z'
   score: 0.0
-  cost: 0.000292
+  cost: 0.001145
   duration_ms: 18752
-  n_input_tokens: 7597
-  n_cache_tokens: 7424
-  n_output_tokens: 406
+  n_input_tokens: 36572
+  n_cache_tokens: 34560
+  n_output_tokens: 1232
   trace_filepath: traces/B50-038-repeat-1.json
   error_reason: ''
 - source:
@@ -219,11 +219,11 @@
     task_id: B50-039
   time: '2026-12-14T10:26:03Z'
   score: 0.0
-  cost: 0.0
+  cost: 0.002364
   duration_ms: 31441
-  n_input_tokens: 0
-  n_cache_tokens: 0
-  n_output_tokens: 0
+  n_input_tokens: 73293
+  n_cache_tokens: 64640
+  n_output_tokens: 1454
   trace_filepath: traces/B50-039-repeat-1.json
   error_reason: ''
 - source:
@@ -255,11 +255,11 @@
     task_id: B50-044
   time: '2026-12-14T10:26:33Z'
   score: 0.0
-  cost: 0.0
+  cost: 0.001802
   duration_ms: 33807
-  n_input_tokens: 0
-  n_cache_tokens: 0
-  n_output_tokens: 0
+  n_input_tokens: 74973
+  n_cache_tokens: 71936
+  n_output_tokens: 1885
   trace_filepath: traces/B50-044-repeat-1.json
   error_reason: ''
 - source:
