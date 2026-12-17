@@ -53,3 +53,4 @@
 
 - 完整三组（A / B / C）独立运行与 3 票盲评命令见 [`REPRODUCE.md`](REPRODUCE.md) 及独立脚本 [`scripts/run_eval.py`](scripts/run_eval.py)、[`scripts/blind_judge.py`](scripts/blind_judge.py)。
 - 离线分数与 Token/费用对账核验：`python3 docs/evaluations/quest169-kebbboy-deepseek-v4-1-flash-1017-high-20261214/recompute.py --dataset-dir <gist_dir>`。
+- 原始执行轨迹归档（`train-1/traces/` 75 份 + 三组 `test/traces/` 225 份，共 300 份）：已移至独立外部仓库固定版本 [`v1.0.0` / `bfd3d599`](https://github.com/KeBbboy/penguin-harness-eval-artifacts/tree/bfd3d59903193db51366a38eda555c944d91e5ea/quest-169-blocker-disclosure)，下载解压命令及 `attempt-*.yaml` 中 `trace_filepath` 的目录映射见 [`REPRODUCE.md`](REPRODUCE.md#5-external-execution-traces-archive-pinned)。

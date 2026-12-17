@@ -4,6 +4,7 @@
 - **End-to-End Reproduction (Arms A/B/C + 3-Vote Blind Judging)**: [REPRODUCE.md](REPRODUCE.md)
 - **Sanitized Standalone Scripts**: [`scripts/run_eval.py`](scripts/run_eval.py), [`scripts/blind_judge.py`](scripts/blind_judge.py)
 - **Offline Score & Token/Cost Verifier**: [`recompute.py`](recompute.py) (Python stdlib only)
+- **External Execution Traces (300 files, pinned `v1.0.0`)**: [KeBbboy/penguin-harness-eval-artifacts (`bfd3d599`)](https://github.com/KeBbboy/penguin-harness-eval-artifacts/tree/bfd3d59903193db51366a38eda555c944d91e5ea/quest-169-blocker-disclosure) — download command & `trace_filepath` mapping in [REPRODUCE.md](REPRODUCE.md#5-external-execution-traces-archive-pinned)
 
 ## Offline Verification
 
