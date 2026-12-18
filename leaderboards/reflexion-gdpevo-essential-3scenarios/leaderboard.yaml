@@ -7,7 +7,8 @@
 #   (reflections.md SHA-256 79e6b9e2...). The measured +3.33 Test delta (54.33 -> 57.67) is retained in the
 #   3-scenario aggregate per paired-evaluation protocol, but reflects run-to-run variance and must NOT be
 #   attributed to reflection-memory improvement. Non-empty frozen reflection memory was used only in
-#   `service-ticket-resolution` (+1.79, v3) and `financial-control` (-0.20, v2) (2-scenario mean: 50.32 -> 51.11, +0.79).
+#   `service-ticket-resolution` (+7.01, cumulative v3 from the strict K=3 re-run) and `financial-control` (-0.20, v2)
+#   (2-scenario per-repetition mean: 50.32 +/- 2.12 -> 53.72 +/- 1.53, +3.40).
 #   See leaderboards/reflexion-gdpevo-essential-3scenarios/README.md and
 #   experiments/reflexion-gdpevo-essential-3scenarios/README.md for full details, traces, and state packages.
 leaderboard_id: reflexion-gdpevo-essential-3scenarios

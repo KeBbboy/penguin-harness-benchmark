@@ -17,9 +17,9 @@ harness_setting:
     uncached_input: 0.15
     cached_input: 0.003
     output: 0.6
-  frozen_state_sha256: 539e3de8c7fcd37c40871752d8f7b64cecfeb28a35a46ee42c71108574454fb1
-  frozen_reflections_sha256: 47a8630bd9e20a5dd93384495a6ded287c2ed3f567a2ce5a6361924a964d7da5
-  frozen_at: '2026-12-14T11:30:54Z'
+  frozen_state_sha256: 484e5d4f3f158df5874b1be5dd250c5c6620294a2326c2c8f1f25cc33ef3a524
+  frozen_reflections_sha256: 3e3c4e67d9f995cc19ada73da2760c87333194083f71111feca8ec6f51330eff
+  frozen_at: '2026-12-18T15:32:10Z'
   train_budget_seconds: 21600
   plugin_package: reflexion-rsi-toolkit@0.1.1
   reflexion_params:
@@ -35,13 +35,30 @@ harness_setting:
     Trial 1 train_002 (incomplete run, skill missing)
   - 'Paused per coordinator #37 sequential Wuddy schedule (stopped mid-Trial-1; will
     rerun cleanly on via queuing proxy)'
+  - 'Superseded rollback variant (train-5): a mid-loop export-best restored the empty
+    v1 buffer before the Round 2 reflection was appended, so the frozen v3 (47a8630b...)
+    lacked the Trial 1 reflection. Discarded together with its 15 evolved Test trials;
+    re-run under the strict cumulative K=3 procedure (export-best once, after Trial
+    3).'
+  - 'Stale Docker build cache (train-6): the Train image was built with the Test entrypoint
+    (judge disabled), so /api/judge returned HTTP 404 for all Trial 1 answers (recorded
+    0.0, not a real score). Stopped before any reflection was written and re-run from
+    the clean train state as train-7.'
   train_state_tar_path: states/train-state-service-ticket-resolution.tar.gz
-  train_state_sha256: 21367914babb858ffdf7d788f977f08a5f58ae0e98a11fdcf13916e278f92987
+  train_state_sha256: 5103b69c90865e304bfc7485266395d01bfaece3f379519a4d7196361cbdd246
   frozen_state_tar_path: states/evolved-state-service-ticket-resolution.tar.gz
   trace_paths:
     train_memory_trace: traces/train-memory-trace.jsonl
     test_memory_reads: traces/test-memory-reads.jsonl
-  memory_state_vs_baseline: non_empty_frozen_v3
+  memory_state_vs_baseline: non_empty_frozen_v3_cumulative
+  attribution_note: Frozen v3 = cumulative 2-reflection buffer (Trial 1 + Trial 2
+    sections, 2,826 B, 3e3c4e67...) selected by export-best run once after all 3 trials
+    (v1 93.0065, v2 91.7647, v3 94.1176). Only reflections.md differs from baseline-state.tar.gz.
+  superseded_variant:
+    description: Earlier rollback variant (frozen v3 47a8630b... missing the Trial
+      1 reflection); excluded from scores and leaderboard
+    test_score_mean: 54.00899333333333
+    artifacts_tag: v1.0.0
 model_name: DeepSeek-V4.1-Flash-1017
 model_provider: workbuddy
 thinking_level: max

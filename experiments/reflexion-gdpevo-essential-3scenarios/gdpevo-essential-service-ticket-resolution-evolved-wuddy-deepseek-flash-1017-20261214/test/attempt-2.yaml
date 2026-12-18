@@ -1,50 +1,50 @@
 - source:
   - benchmark_id: penguinharness-benchmark-gdpevo-essential-service-ticket-resolution-test
     task_id: CASE-001-service-ticket-resolution-test-001
-  time: '2026-12-14T12:43:11Z'
-  score: 58.8235
-  cost: 0.053197044
-  duration_ms: 548517
-  n_input_tokens: 2525526
-  n_cache_tokens: 2478848
-  n_output_tokens: 64598
+  time: '2026-12-18T15:48:22Z'
+  score: 64.7059
+  cost: 0.021816168
+  duration_ms: 135836
+  n_input_tokens: 634344
+  n_cache_tokens: 589056
+  n_output_tokens: 22093
 - source:
   - benchmark_id: penguinharness-benchmark-gdpevo-essential-service-ticket-resolution-test
     task_id: CASE-002-service-ticket-resolution-test-002
-  time: '2026-12-14T12:48:10Z'
-  score: 33.3333
-  cost: 0.02139057
-  duration_ms: 255835
-  n_input_tokens: 637223
-  n_cache_tokens: 611840
-  n_output_tokens: 26246
+  time: '2026-12-18T15:48:08Z'
+  score: 72.2222
+  cost: 0.020762286
+  duration_ms: 121939
+  n_input_tokens: 430217
+  n_cache_tokens: 394112
+  n_output_tokens: 23607
 - source:
   - benchmark_id: penguinharness-benchmark-gdpevo-essential-service-ticket-resolution-test
     task_id: CASE-003-service-ticket-resolution-test-003
-  time: '2026-12-14T12:50:17Z'
-  score: 64.7059
-  cost: 0.010805838
-  duration_ms: 84706
-  n_input_tokens: 299161
-  n_cache_tokens: 272896
-  n_output_tokens: 10079
+  time: '2026-12-18T15:51:36Z'
+  score: 82.3529
+  cost: 0.015297336
+  duration_ms: 162183
+  n_input_tokens: 434700
+  n_cache_tokens: 403712
+  n_output_tokens: 15730
 - source:
   - benchmark_id: penguinharness-benchmark-gdpevo-essential-service-ticket-resolution-test
     task_id: CASE-004-service-ticket-resolution-test-004
-  time: '2026-12-14T12:54:00Z'
+  time: '2026-12-18T15:52:35Z'
   score: 54.5455
-  cost: 0.026245776
-  duration_ms: 181302
-  n_input_tokens: 1038192
-  n_cache_tokens: 977792
-  n_output_tokens: 23754
+  cost: 0.033124248
+  duration_ms: 210658
+  n_input_tokens: 681260
+  n_cache_tokens: 642816
+  n_output_tokens: 42382
 - source:
   - benchmark_id: penguinharness-benchmark-gdpevo-essential-service-ticket-resolution-test
     task_id: CASE-005-service-ticket-resolution-test-005
-  time: '2026-12-14T12:57:23Z'
-  score: 38.0952
-  cost: 0.022477098
-  duration_ms: 160222
-  n_input_tokens: 836871
-  n_cache_tokens: 786816
-  n_output_tokens: 21014
+  time: '2026-12-18T15:54:41Z'
+  score: 42.8571
+  cost: 0.02413605
+  duration_ms: 143030
+  n_input_tokens: 392087
+  n_cache_tokens: 355200
+  n_output_tokens: 29229
