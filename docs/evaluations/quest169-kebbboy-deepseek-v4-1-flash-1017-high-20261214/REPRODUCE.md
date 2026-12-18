@@ -61,6 +61,7 @@ Policy provenance: `frozen-policy.txt` (SHA-256 `f3837396224aae90b88cafa3af70001
 
 Use the sanitized standalone runner [`scripts/run_eval.py`](scripts/run_eval.py), which:
 - enforces zero-test-exposure by verifying `--protocol-file` and (for Arm C) verifying `frozen-policy.txt` SHA-256 against `protocol.json`,
+- persists each completed stage atomically before advancing to follow-up events and resumes from the first missing stage (Arm A restores the saved conversation history; Arms B and C reuse the original `session_id` via `--session` without creating a new session; fully completed cases are skipped with 0 requests),
 - uses an in-process local loopback metering proxy forwarding to `$OPENAI_BASE_URL` with `$OPENAI_API_KEY`, injecting `reasoning_effort: "high"` and `stream_options: {"include_usage": true}`, and logging every HTTP call (including any harness-level retries) into `<out-dir>/relay_ledger_test.jsonl`.
 
 ```bash
@@ -183,6 +184,14 @@ To verify all committed scores, 756 blind votes (`252 stages × 3 votes`), 9 `at
 
 ```bash
 python3 "$EVAL_DIR/recompute.py" --dataset-dir "$GIST_DIR"
+```
+
+### Offline Stage-Resume Regression Test (All 3 Arms on `B50-046`)
+
+To verify stage-level resume across Arms A, B, and C completely offline (Python stdlib `unittest` only, local loopback mock server + mock `penguin` shim, zero external network calls):
+
+```bash
+python3 -m unittest "$EVAL_DIR/scripts/test_run_eval_resume.py"
 ```
 
 ---
