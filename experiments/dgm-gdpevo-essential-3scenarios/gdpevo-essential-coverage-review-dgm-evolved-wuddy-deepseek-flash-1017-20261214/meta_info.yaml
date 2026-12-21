@@ -8,9 +8,7 @@ harness_setting:
   adapter_commit: f6e09be9f30e98655ebd670d1e1c3b80ada05c1f
   harbor_version: 0.23.0
   model_api_name: cn:deepseek-v4.1-flash
-  model_catalog_description: "[x0.11 credit] \u5DF2\u66F4\u65B0\u81F3 V4.1-Flash-1017\u6700\
-    \u65B0\u7248\uFF0C\u652F\u63011M\u4E0A\u4E0B\u6587\u7A97\u53E3\uFF0C\u539F\u751F\
-    \u591A\u6A21\u6001"
+  model_catalog_description: '[x0.11 credit] 已更新至 V4.1-Flash-1017最新版，支持1M上下文窗口，原生多模态'
   model_catalog_checked_at: '2026-12-14T09:47:35Z'
   max_turns: -1
   test_budget_seconds_per_task: 14400
@@ -141,11 +139,12 @@ harness_setting:
       output_tokens: 7306
       cost_usd_est: 0.006604
   modifier_total_cost_usd_est: 0.012565
-  rerun_command: uvx --from harbor==0.23.0 harbor run -a penguin_agent:PenguinAgent
-    -m custom/cn:deepseek-v4.1-flash --ak penguin_version=0.2.20 --ak thinking=max
-    --ak max_turns=-1 --ak run_timeout=task --ak agent_state_tar=experiments/dgm-gdpevo-essential-3scenarios/gdpevo-essential-coverage-review-dgm-evolved-wuddy-deepseek-flash-1017-20261214/states/frozen-state.tar.gz
-    -p penguinharness-benchmark-gdpevo-essential-coverage-review-test/tasks -n 1 -k
-    3 -y
+  rerun_command: PYTHONPATH="$PWD/agents" uvx --from harbor==0.23.0 harbor run -a
+    penguin_agent:PenguinAgent -m custom/cn:deepseek-v4.1-flash --ak penguin_version=0.2.20
+    --ak thinking=max --ak max_turns=-1 --ak run_timeout=task --allow-agent-host "$(python3
+    agents/agent_host.py -m custom/cn:deepseek-v4.1-flash)" --ak agent_state_tar=experiments/dgm-gdpevo-essential-3scenarios/gdpevo-essential-coverage-review-dgm-evolved-wuddy-deepseek-flash-1017-20261214/states/frozen-state.tar.gz
+    -p "$GDPEVO_DIR/penguinharness-benchmark-gdpevo-essential-coverage-review-test/tasks"
+    -n 1 -k 3 -y
 model_name: DeepSeek-V4.1-Flash-1017
 model_provider: workbuddy
 thinking_level: max
