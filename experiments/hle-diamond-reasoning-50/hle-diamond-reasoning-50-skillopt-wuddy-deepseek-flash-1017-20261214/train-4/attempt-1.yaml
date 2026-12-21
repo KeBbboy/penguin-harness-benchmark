@@ -12,12 +12,14 @@
   - benchmark_id: hle-diamond-reasoning-50-train
     task_id: CASE-HLE-67279eea8416b7e045c83b93
   time: '2026-12-15T04:49:59Z'
-  score: 0.0
+  score: null
   cost: 0.008498448
   duration_ms: 922441
   n_input_tokens: 343104
   n_cache_tokens: 335616
   n_output_tokens: 10614
+  error_reason: 'execution_failure: 900s solver timeout (timed_out=true, status=timeout,
+    run_status=running)'
 - source:
   - benchmark_id: hle-diamond-reasoning-50-train
     task_id: CASE-HLE-66f820bb7ea359a842b73398

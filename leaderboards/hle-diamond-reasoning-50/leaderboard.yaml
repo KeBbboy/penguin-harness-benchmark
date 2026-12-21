@@ -1,7 +1,24 @@
+# Scope: HLE-Diamond Reasoning-50 paired Test evaluation (3 repetitions x 25 tasks = 75 attempts per arm).
+#
+# Scoring denominator & execution-failure note (per hle-diamond grading policy):
+#   All 900s solver timeouts (timed_out=true, status=timeout, run_status=running) are recorded as execution failures
+#   (score: null, error_reason set in attempt-*.yaml), NOT as valid zero scores. All 275 Train+Test trials had
+#   0 completed-no-answer cases and 0 grading failures.
+#
+#   - Stock Baseline: 72/75 valid completed (per-rep denominators 24, 23, 25; 48 correct, 24 wrong),
+#     3/75 execution failures (900s timeouts), 0 grading failures.
+#     score_mean (valid-answered per-rep mean +/- SD) = 66.68% +/- 3.64% (pooled 48/72 = 66.67%);
+#     fixed-25 reference (timeouts=0) = 64.00% +/- 4.00% (48/75); pass@3 = 80.00% (20/25).
+#   - Frozen SkillOpt (Epoch 2): 69/75 valid completed (per-rep denominators 23, 24, 22; 47 correct, 22 wrong),
+#     6/75 execution failures (900s timeouts), 0 grading failures.
+#     score_mean (valid-answered per-rep mean +/- SD) = 67.95% +/- 6.16% (pooled 47/69 = 68.12%);
+#     fixed-25 reference (timeouts=0) = 62.67% +/- 8.33% (47/75); pass@3 = 76.00% (19/25).
+#   - On the 66/75 jointly completed (both-valid) pairs, both arms scored 45/66 (68.18%; 4 wrong->right, 4 right->wrong).
+#     See experiments/hle-diamond-reasoning-50/hle-diamond-reasoning-50-skillopt-wuddy-deepseek-flash-1017-20261214/README.md.
 leaderboard_id: hle-diamond-reasoning-50
 status: draft
 title: HLE-Diamond (Reasoning 50)
-title_zh: "HLE-Diamond\uFF08\u79D1\u5B66\u63A8\u7406 50 \u9898\uFF09"
+title_zh: "HLE-Diamond（科学推理 50 题）"
 author:
   name: KeBbboy
   homepage: https://github.com/KeBbboy

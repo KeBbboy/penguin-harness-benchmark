@@ -42,12 +42,14 @@
   - benchmark_id: hle-diamond-reasoning-50-test
     task_id: CASE-HLE-67378905b73b79a4008926af
   time: '2026-12-15T07:51:58Z'
-  score: 0.0
+  score: null
   cost: 0.01380066
   duration_ms: 922179
   n_input_tokens: 652290
   n_cache_tokens: 641920
   n_output_tokens: 17199
+  error_reason: 'execution_failure: 900s solver timeout (timed_out=true, status=timeout,
+    run_status=running)'
 - source:
   - benchmark_id: hle-diamond-reasoning-50-test
     task_id: CASE-HLE-6724a2dd9138921d6f17231a
@@ -82,12 +84,14 @@
   - benchmark_id: hle-diamond-reasoning-50-test
     task_id: CASE-HLE-66fc5b54ffa390c4af01820f
   time: '2026-12-15T08:06:42Z'
-  score: 0.0
+  score: null
   cost: 0.026410908
   duration_ms: 922659
   n_input_tokens: 1686030
   n_cache_tokens: 1643136
   n_output_tokens: 25079
+  error_reason: 'execution_failure: 900s solver timeout (timed_out=true, status=timeout,
+    run_status=running)'
 - source:
   - benchmark_id: hle-diamond-reasoning-50-test
     task_id: CASE-HLE-67393de74954110962f03245

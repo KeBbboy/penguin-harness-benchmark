@@ -1,107 +1,77 @@
 {
   "n_paired_trials": 75,
-  "flips": {
+  "denominator_summary": {
+    "baseline": {
+      "total_attempts": 75,
+      "valid_completed": 72,
+      "correct": 48,
+      "wrong": 24,
+      "completed_no_answer": 0,
+      "execution_failures_timeout_900s": 3,
+      "grading_failures": 0,
+      "valid_per_rep_mean_pct": 66.6836,
+      "valid_per_rep_sd_pct": 3.645,
+      "valid_pooled_pct": 66.6667,
+      "fixed_25_ref_mean_pct": 64.0,
+      "fixed_25_ref_sd_pct": 4.0
+    },
+    "evolved": {
+      "total_attempts": 75,
+      "valid_completed": 69,
+      "correct": 47,
+      "wrong": 22,
+      "completed_no_answer": 0,
+      "execution_failures_timeout_900s": 6,
+      "grading_failures": 0,
+      "valid_per_rep_mean_pct": 67.9513,
+      "valid_per_rep_sd_pct": 6.1554,
+      "valid_pooled_pct": 68.1159,
+      "fixed_25_ref_mean_pct": 62.6667,
+      "fixed_25_ref_sd_pct": 8.3267
+    }
+  },
+  "both_valid_pairs": {
+    "n_pairs": 66,
+    "flips": {
+      "wrong_to_right": 4,
+      "right_to_wrong": 4,
+      "both_right": 41,
+      "both_wrong": 17
+    }
+  },
+  "timeout_affected_pairs": {
+    "n_pairs": 9,
+    "breakdown": {
+      "baseline_exec_fail_evolved_pass": 2,
+      "baseline_exec_fail_evolved_wrong": 1,
+      "baseline_pass_evolved_exec_fail": 3,
+      "baseline_wrong_evolved_exec_fail": 3,
+      "both_exec_fail": 0
+    }
+  },
+  "fixed_25_reference_flips": {
     "wrong_to_right": 6,
     "right_to_wrong": 7,
     "both_right": 41,
     "both_wrong": 21
   },
-  "question_deltas": {
+  "question_pass_count_deltas": {
     "improved": 3,
     "regressed": 4,
     "unchanged": 18
   },
-  "changed_questions": [
-    {
-      "source_row_1based": 40,
-      "task_id": "CASE-HLE-67378905b73b79a4008926af",
-      "category": "Chess/Logic/Puzzle",
-      "answer_type": "exactMatch",
-      "baseline_passes": 1,
-      "evolved_passes": 2,
-      "delta_passes": 1
-    },
-    {
-      "source_row_1based": 179,
-      "task_id": "CASE-HLE-66fc5b54ffa390c4af01820f",
-      "category": "Chemistry",
-      "answer_type": "exactMatch",
-      "baseline_passes": 3,
-      "evolved_passes": 1,
-      "delta_passes": -2
-    },
-    {
-      "source_row_1based": 245,
-      "task_id": "CASE-HLE-672bb9be168a1a30f1f92fcc",
-      "category": "Humanities/Social Science",
-      "answer_type": "exactMatch",
-      "baseline_passes": 2,
-      "evolved_passes": 1,
-      "delta_passes": -1
-    },
-    {
-      "source_row_1based": 294,
-      "task_id": "CASE-HLE-671c967c28f032dc5fafd07f",
-      "category": "Math",
-      "answer_type": "exactMatch",
-      "baseline_passes": 3,
-      "evolved_passes": 2,
-      "delta_passes": -1
-    },
-    {
-      "source_row_1based": 315,
-      "task_id": "CASE-HLE-673db2b5cafd05346e5ea4b8",
-      "category": "Math",
-      "answer_type": "exactMatch",
-      "baseline_passes": 1,
-      "evolved_passes": 2,
-      "delta_passes": 1
-    },
-    {
-      "source_row_1based": 319,
-      "task_id": "CASE-HLE-67169906187dc7ac4a7ae1a8",
-      "category": "Physics",
-      "answer_type": "multipleChoice",
-      "baseline_passes": 1,
-      "evolved_passes": 0,
-      "delta_passes": -1
-    },
-    {
-      "source_row_1based": 421,
-      "task_id": "CASE-HLE-66eae4e351a34eec5d943952",
-      "category": "Humanities/Social Science",
-      "answer_type": "exactMatch",
-      "baseline_passes": 1,
-      "evolved_passes": 3,
-      "delta_passes": 2
-    }
-  ],
-  "per_question": [
+  "changed_or_timeout_questions": [
     {
       "source_row_1based": 4,
       "task_id": "CASE-HLE-66eefc79e487aa1349195d5f",
       "category": "Computer Science/AI",
       "answer_type": "exactMatch",
       "baseline_passes": 0,
+      "baseline_valid": 2,
+      "baseline_exec_failures": 1,
       "evolved_passes": 0,
-      "delta_passes": 0
-    },
-    {
-      "source_row_1based": 5,
-      "task_id": "CASE-HLE-66f19a7b768aced3a5e2ba8a",
-      "category": "Math",
-      "answer_type": "exactMatch",
-      "baseline_passes": 3,
-      "evolved_passes": 3,
-      "delta_passes": 0
-    },
-    {
-      "source_row_1based": 15,
-      "task_id": "CASE-HLE-673e9bb58e7609d034b4ec54",
-      "category": "Math",
-      "answer_type": "exactMatch",
-      "baseline_passes": 3,
-      "evolved_passes": 3,
+      "evolved_valid": 2,
+      "evolved_exec_failures": 1,
       "delta_passes": 0
     },
     {
@@ -110,7 +80,11 @@
       "category": "Computer Science/AI",
       "answer_type": "exactMatch",
       "baseline_passes": 1,
+      "baseline_valid": 3,
+      "baseline_exec_failures": 0,
       "evolved_passes": 1,
+      "evolved_valid": 2,
+      "evolved_exec_failures": 1,
       "delta_passes": 0
     },
     {
@@ -119,35 +93,12 @@
       "category": "Chess/Logic/Puzzle",
       "answer_type": "exactMatch",
       "baseline_passes": 1,
+      "baseline_valid": 2,
+      "baseline_exec_failures": 1,
       "evolved_passes": 2,
+      "evolved_valid": 2,
+      "evolved_exec_failures": 1,
       "delta_passes": 1
-    },
-    {
-      "source_row_1based": 59,
-      "task_id": "CASE-HLE-6724a2dd9138921d6f17231a",
-      "category": "Math",
-      "answer_type": "exactMatch",
-      "baseline_passes": 3,
-      "evolved_passes": 3,
-      "delta_passes": 0
-    },
-    {
-      "source_row_1based": 73,
-      "task_id": "CASE-HLE-6717cfeee8995e9e60504f33",
-      "category": "Math",
-      "answer_type": "exactMatch",
-      "baseline_passes": 3,
-      "evolved_passes": 3,
-      "delta_passes": 0
-    },
-    {
-      "source_row_1based": 97,
-      "task_id": "CASE-HLE-674d5d4980a9a6adc4f86bc6",
-      "category": "Math",
-      "answer_type": "exactMatch",
-      "baseline_passes": 3,
-      "evolved_passes": 3,
-      "delta_passes": 0
     },
     {
       "source_row_1based": 179,
@@ -155,35 +106,12 @@
       "category": "Chemistry",
       "answer_type": "exactMatch",
       "baseline_passes": 3,
+      "baseline_valid": 3,
+      "baseline_exec_failures": 0,
       "evolved_passes": 1,
+      "evolved_valid": 2,
+      "evolved_exec_failures": 1,
       "delta_passes": -2
-    },
-    {
-      "source_row_1based": 185,
-      "task_id": "CASE-HLE-67393de74954110962f03245",
-      "category": "Biology/Medicine",
-      "answer_type": "multipleChoice",
-      "baseline_passes": 0,
-      "evolved_passes": 0,
-      "delta_passes": 0
-    },
-    {
-      "source_row_1based": 201,
-      "task_id": "CASE-HLE-66fb75ded83ed7a299fdd136",
-      "category": "Humanities/Social Science",
-      "answer_type": "multipleChoice",
-      "baseline_passes": 0,
-      "evolved_passes": 0,
-      "delta_passes": 0
-    },
-    {
-      "source_row_1based": 206,
-      "task_id": "CASE-HLE-670db60f6f63b774df6f4daa",
-      "category": "Engineering",
-      "answer_type": "multipleChoice",
-      "baseline_passes": 0,
-      "evolved_passes": 0,
-      "delta_passes": 0
     },
     {
       "source_row_1based": 245,
@@ -191,7 +119,11 @@
       "category": "Humanities/Social Science",
       "answer_type": "exactMatch",
       "baseline_passes": 2,
+      "baseline_valid": 3,
+      "baseline_exec_failures": 0,
       "evolved_passes": 1,
+      "evolved_valid": 2,
+      "evolved_exec_failures": 1,
       "delta_passes": -1
     },
     {
@@ -200,25 +132,11 @@
       "category": "Computer Science/AI",
       "answer_type": "exactMatch",
       "baseline_passes": 2,
+      "baseline_valid": 2,
+      "baseline_exec_failures": 1,
       "evolved_passes": 2,
-      "delta_passes": 0
-    },
-    {
-      "source_row_1based": 287,
-      "task_id": "CASE-HLE-676df4158b07cdbcd761e9f2",
-      "category": "Math",
-      "answer_type": "exactMatch",
-      "baseline_passes": 3,
-      "evolved_passes": 3,
-      "delta_passes": 0
-    },
-    {
-      "source_row_1based": 293,
-      "task_id": "CASE-HLE-67c7405475ac82e0c70a0cfe",
-      "category": "Math",
-      "answer_type": "exactMatch",
-      "baseline_passes": 3,
-      "evolved_passes": 3,
+      "evolved_valid": 2,
+      "evolved_exec_failures": 1,
       "delta_passes": 0
     },
     {
@@ -227,7 +145,11 @@
       "category": "Math",
       "answer_type": "exactMatch",
       "baseline_passes": 3,
+      "baseline_valid": 3,
+      "baseline_exec_failures": 0,
       "evolved_passes": 2,
+      "evolved_valid": 3,
+      "evolved_exec_failures": 0,
       "delta_passes": -1
     },
     {
@@ -236,17 +158,12 @@
       "category": "Math",
       "answer_type": "exactMatch",
       "baseline_passes": 1,
+      "baseline_valid": 3,
+      "baseline_exec_failures": 0,
       "evolved_passes": 2,
+      "evolved_valid": 3,
+      "evolved_exec_failures": 0,
       "delta_passes": 1
-    },
-    {
-      "source_row_1based": 316,
-      "task_id": "CASE-HLE-66f8cff8469c315e2c9ed2f6",
-      "category": "Physics",
-      "answer_type": "multipleChoice",
-      "baseline_passes": 0,
-      "evolved_passes": 0,
-      "delta_passes": 0
     },
     {
       "source_row_1based": 319,
@@ -254,44 +171,12 @@
       "category": "Physics",
       "answer_type": "multipleChoice",
       "baseline_passes": 1,
+      "baseline_valid": 3,
+      "baseline_exec_failures": 0,
       "evolved_passes": 0,
+      "evolved_valid": 3,
+      "evolved_exec_failures": 0,
       "delta_passes": -1
-    },
-    {
-      "source_row_1based": 327,
-      "task_id": "CASE-HLE-66fb931a089552943999ce86",
-      "category": "Math",
-      "answer_type": "multipleChoice",
-      "baseline_passes": 3,
-      "evolved_passes": 3,
-      "delta_passes": 0
-    },
-    {
-      "source_row_1based": 351,
-      "task_id": "CASE-HLE-6739374caf97ceab210adc21",
-      "category": "Math",
-      "answer_type": "exactMatch",
-      "baseline_passes": 3,
-      "evolved_passes": 3,
-      "delta_passes": 0
-    },
-    {
-      "source_row_1based": 358,
-      "task_id": "CASE-HLE-6723cdf07a517fb44dd35e47",
-      "category": "Computer Science/AI",
-      "answer_type": "exactMatch",
-      "baseline_passes": 3,
-      "evolved_passes": 3,
-      "delta_passes": 0
-    },
-    {
-      "source_row_1based": 411,
-      "task_id": "CASE-HLE-671ad5ceed3d54e87368bc68",
-      "category": "Other",
-      "answer_type": "exactMatch",
-      "baseline_passes": 3,
-      "evolved_passes": 3,
-      "delta_passes": 0
     },
     {
       "source_row_1based": 421,
@@ -299,7 +184,11 @@
       "category": "Humanities/Social Science",
       "answer_type": "exactMatch",
       "baseline_passes": 1,
+      "baseline_valid": 3,
+      "baseline_exec_failures": 0,
       "evolved_passes": 3,
+      "evolved_valid": 3,
+      "evolved_exec_failures": 0,
       "delta_passes": 2
     }
   ]
