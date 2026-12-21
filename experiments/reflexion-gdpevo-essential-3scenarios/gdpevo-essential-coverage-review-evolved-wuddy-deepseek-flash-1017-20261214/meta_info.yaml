@@ -43,8 +43,10 @@ harness_setting:
   attribution_note: Retains empty H_0 seed buffer (v1 tied v2 at 93.4199 and exceeded
     v3 at 91.7533; earliest kept per reflexion-rsi-toolkit tie-break). Memory content
     is byte-identical to baseline-state.tar.gz (reflections.md SHA-256 79e6b9e2...).
-    Measured +3.33 test delta (54.33 -> 57.67) is retained per protocol but reflects
-    run-to-run variance and must not be attributed to reflection-memory improvement.
+    Measured -0.33 test delta (54.33 -> 54.00) retains the first-run rep 3 test-005
+    trial (0.0 after 20 requests and upstream timeout/socket close) per repository
+    retry rules and reflects run-to-run variance under empty memory rather than
+    reflection-memory effects.
 model_name: DeepSeek-V4.1-Flash-1017
 model_provider: workbuddy
 thinking_level: max
