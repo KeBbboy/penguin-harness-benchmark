@@ -9,9 +9,9 @@ This guide covers both:
 ## 0. Prerequisites
 
 - **Python**: `3.10+` with `pyyaml` (`pip install pyyaml`) for the evaluation runners. (`recompute.py` uses Python stdlib only.)
-- **PenguinHarness CLI** (required for Arms B and C): `@penguinharness/penguin@0.2.22` on Node.js 20+:
+- **PenguinHarness CLI** (required for Arms B and C): `@prismshadow/penguin-cli@0.2.22` on Node.js 24+:
   ```bash
-  npm install -g @penguinharness/penguin@0.2.22
+  npm install -g @prismshadow/penguin-cli@0.2.22
   penguin --version   # should report 0.2.22
   ```
 - **API Credentials** (standard OpenAI-compatible environment variables):

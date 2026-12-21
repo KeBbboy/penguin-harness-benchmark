@@ -932,7 +932,7 @@ def main() -> None:
         ap.error("--policy-file is required when running Arm C.")
 
     if any(a in ("B", "C") for a in args.arms) and not shutil.which(args.penguin_bin):
-        ap.error(f"PenguinHarness CLI not found: {args.penguin_bin} (install @penguinharness/penguin@0.2.22).")
+        ap.error(f"PenguinHarness CLI not found: {args.penguin_bin} (install @prismshadow/penguin-cli@0.2.22).")
 
     policy_text = args.policy_file.read_text(encoding="utf-8") if args.policy_file else None
     if args.split == "test":
