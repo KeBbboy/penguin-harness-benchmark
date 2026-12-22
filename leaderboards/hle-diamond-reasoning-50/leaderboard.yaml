@@ -1,4 +1,7 @@
 # Scope: HLE-Diamond Reasoning-50 paired Test evaluation (3 repetitions x 25 tasks = 75 attempts per arm).
+# Selection used fixed-25: Epoch 2 tied the stock current and was not accepted by the strict gate;
+# it was separately frozen as the best non-empty candidate. Test arms differed in installed state;
+# the archived read instruction was not observed in recorded system prompts. See experiment README.
 #
 # Scoring denominator & execution-failure note (per hle-diamond grading policy):
 #   All 900s solver timeouts (timed_out=true, status=timeout, run_status=running) are recorded as execution failures

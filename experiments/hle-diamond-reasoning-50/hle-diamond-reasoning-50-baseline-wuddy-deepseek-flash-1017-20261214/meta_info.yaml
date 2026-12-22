@@ -1,3 +1,4 @@
+# Test configuration and selection caveats: see the SkillOpt experiment README.
 experiment_id: hle-diamond-reasoning-50-baseline-wuddy-deepseek-flash-1017-20261214
 status: draft
 submit_time: '2026-12-15T12:21:19Z'
