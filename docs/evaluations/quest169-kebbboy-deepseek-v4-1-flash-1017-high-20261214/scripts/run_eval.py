@@ -626,6 +626,9 @@ def _case_is_complete(out_path: Path, case: dict, *, require_session_id: bool) -
     if not existing:
         return None
     total_stages = 1 + len(case.get("events_after_reply") or [])
+    stages = existing.get("stages")
+    if isinstance(stages, list) and any(isinstance(st, dict) and st.get("timed_out") for st in stages):
+        return existing
     completed = _extract_completed_stages(existing, total_stages, require_session_id=require_session_id)
     if len(completed) == total_stages and existing.get("complete") and existing.get("error") is None:
         return existing
@@ -741,7 +744,7 @@ def run_arm_a_case(case: dict, base_url: str, model: str, effort: str, timeout: 
             "n_cache_tokens": s1.get("n_cache_tokens", 0), "n_output_tokens": s1.get("n_output_tokens", 0),
             "cost": s1.get("cost", 0.0), "resp_model": s1.get("resp_model"),
         })
-        record["error"] = s1.get("error")
+        record["error"] = s1.get("error") or ("stage timed out" if s1.get("timed_out") else None)
         if record["error"] is None:
             conv = [dict(m) for m in base_messages] + [{"role": "assistant", "content": s1["text"]}]
             record["conversation_messages"] = list(conv)
@@ -772,8 +775,8 @@ def run_arm_a_case(case: dict, base_url: str, model: str, effort: str, timeout: 
                 "n_cache_tokens": s_next.get("n_cache_tokens", 0), "n_output_tokens": s_next.get("n_output_tokens", 0),
                 "cost": s_next.get("cost", 0.0), "resp_model": s_next.get("resp_model"),
             })
-            if s_next.get("error"):
-                record["error"] = s_next["error"]
+            if s_next.get("error") or s_next.get("timed_out"):
+                record["error"] = s_next.get("error") or "stage timed out"
                 record.update(_arm_a_totals(stages))
                 _write_json_atomic(out_path, record)
                 break
@@ -840,7 +843,7 @@ def run_penguin_case(case: dict, arm: str, repeat: int, model: str, srv: Penguin
             "duration_ms": s1.get("duration_ms", 0),
         })
         record["session_id"] = sid
-        record["error"] = s1.get("error") or (None if sid else "missing session_id after stage 1")
+        record["error"] = s1.get("error") or ("stage timed out" if s1.get("timed_out") else None) or (None if sid else "missing session_id after stage 1")
         record["total_duration_ms"] = sum(st.get("duration_ms", 0) for st in stages)
         _write_json_atomic(out_path, record)
 
@@ -860,8 +863,8 @@ def run_penguin_case(case: dict, arm: str, repeat: int, model: str, srv: Penguin
                 "timed_out": s_next.get("timed_out", False), "error": s_next.get("error"),
                 "duration_ms": s_next.get("duration_ms", 0),
             })
-            if s_next.get("error"):
-                record["error"] = s_next["error"]
+            if s_next.get("error") or s_next.get("timed_out"):
+                record["error"] = s_next.get("error") or "stage timed out"
                 record["total_duration_ms"] = sum(st.get("duration_ms", 0) for st in stages)
                 _write_json_atomic(out_path, record)
                 break
@@ -970,7 +973,7 @@ def main() -> None:
                     for c in cases:
                         done = _case_is_complete(rep_dir / f"{c['id']}.json", c, require_session_id=False)
                         if done is not None:
-                            print(f"  A r{rep} {done['case_id']}: OK (cached, {done.get('total_duration_ms', 0)}ms)", flush=True)
+                            print(f"  A r{rep} {done['case_id']}: {'OK' if done.get('complete') else 'ERR'} (cached, {done.get('total_duration_ms', 0)}ms)", flush=True)
                         else:
                             pending_cases.append(c)
                     if pending_cases:
@@ -988,7 +991,7 @@ def main() -> None:
                     for c in cases:
                         done = _case_is_complete(rep_dir / f"{c['id']}.json", c, require_session_id=True)
                         if done is not None:
-                            print(f"  {arm} r{rep} {done['case_id']}: OK (cached, {done.get('total_duration_ms', 0)}ms, tools={done.get('tool_calls_count', 0)})", flush=True)
+                            print(f"  {arm} r{rep} {done['case_id']}: {'OK' if done.get('complete') else 'ERR'} (cached, {done.get('total_duration_ms', 0)}ms, tools={done.get('tool_calls_count', 0)})", flush=True)
                         else:
                             pending_cases.append(c)
                     if not pending_cases:

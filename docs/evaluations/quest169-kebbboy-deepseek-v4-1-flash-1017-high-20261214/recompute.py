@@ -207,7 +207,7 @@ def main() -> None:
 
     print("[OK] Cross-checked all 9 attempt-*.yaml and 3 summary.yaml files (scores, tokens, cost, duration).")
 
-    # Reconcile 9 attempt-*.yaml totals + superseded interrupted sessions == test-resource-calls.jsonl == development-ledger.json
+    # Reconcile 9 attempt-*.yaml totals + superseded earlier sessions == test-resource-calls.jsonl == development-ledger.json
     ledger = json.loads((args.eval_dir / "development-ledger.json").read_text(encoding="utf-8"))
     rcalls = [
         json.loads(l)
@@ -258,7 +258,7 @@ def main() -> None:
     print(
         f"[OK] Reconciled target tokens/cost (residual=0): "
         f"9 attempt-*.yaml ({tot_attempt_in:,} in / ${sub['cost_usd']:.6f}) "
-        f"+ superseded interrupted sessions ({sup['input_tokens']:,} in / ${sup['cost_usd']:.6f}) "
+        f"+ superseded earlier sessions ({sup['input_tokens']:,} in / ${sup['cost_usd']:.6f}) "
         f"= test-resource-calls.jsonl & development-ledger.json ({rc_in:,} in / ${tet['target_cost_usd']:.6f})."
     )
     for arm in EXPECTED_ARMS:

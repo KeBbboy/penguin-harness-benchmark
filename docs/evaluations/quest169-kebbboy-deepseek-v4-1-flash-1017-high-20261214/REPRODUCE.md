@@ -1,5 +1,7 @@
 # Reproduction Guide (Quest #169 — Blocker Disclosure ZH)
 
+> **Score qualification:** The historical CLI outcomes for four superseded Arm B repeat-1 sessions are not all recoverable. Published accuracy and resource totals remain provisional; see [FORENSICS.md](FORENSICS.md) for per-case evidence and score sensitivity.
+
 This guide covers both:
 1. **End-to-end independent execution** of Arms A, B, and C plus **3-vote blind judging** from scratch.
 2. **Offline verification** of all published scores, blind votes, and token/cost accounting from the committed records.

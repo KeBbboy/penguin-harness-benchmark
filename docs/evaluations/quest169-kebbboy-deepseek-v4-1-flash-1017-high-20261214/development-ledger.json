@@ -30,8 +30,8 @@
     "total_cost_usd": 1.223851
   },
   "accounting_scope": {
-    "leaderboard_and_attempt_yaml": "Target-model (DeepSeek-V4.1-Flash-1017) HTTP-200 tokens and MMSP USD cost across the 225 final evaluated Test case-rounds (3 arms x 3 repeats x 25 cases = 370 HTTP-200 calls), including within-session harness retries (backfilled for 103 Arm B PenguinHarness 0.2.22 thinking-only empty-content malformed retries that penguin cost --by session omitted). Excludes independent blind-judge calls (cn:glm-5.4), Train tuning calls, and the 4 superseded interrupted earlier Arm B repeat-1 sessions prior to resumption.",
-    "development_ledger_test_evaluation_totals": "Full end-to-end relay-level HTTP-200 target calls for the Test evaluation run (395 HTTP-200 calls = 370 final-session calls + 25 calls from 4 superseded interrupted Arm B repeat-1 sessions; plus 2 transient HTTP-503 calls with 0 tokens), plus all 159 independent blind-judge calls (cn:glm-5.4)."
+    "leaderboard_and_attempt_yaml": "Target-model (DeepSeek-V4.1-Flash-1017) HTTP-200 tokens and MMSP USD cost across the 225 final evaluated Test case-rounds (3 arms x 3 repeats x 25 cases = 370 HTTP-200 calls), including within-session harness retries (backfilled for 103 Arm B PenguinHarness 0.2.22 thinking-only empty-content malformed retries that penguin cost --by session omitted). Excludes independent blind-judge calls (cn:glm-5.4), Train tuning calls, and the 4 superseded earlier Arm B repeat-1 sessions (classification unresolved) prior to resumption.",
+    "development_ledger_test_evaluation_totals": "Full end-to-end relay-level HTTP-200 target calls for the Test evaluation run (395 HTTP-200 calls = 370 final-session calls + 25 calls from 4 superseded earlier Arm B repeat-1 sessions (classification unresolved); plus 2 transient HTTP-503 calls with 0 tokens), plus all 159 independent blind-judge calls (cn:glm-5.4)."
   },
   "test_target_token_reconciliation": {
     "final_evaluated_sessions_in_attempt_yaml": {
@@ -130,7 +130,7 @@
           "note": "client-aborted before HTTP response"
         }
       ],
-      "cause": "Four earlier Arm B repeat-1 sessions interrupted during malformed retries / upstream 503 before resumption in fresh completed sessions."
+      "cause": "Two earlier sessions ended after retry exhaustion; two received user_abort concurrently. CLI outputs and original runner exit records are unavailable, so timeout and cause classifications remain unresolved. See FORENSICS.md."
     },
     "reconciled_total_matching_test_resource_calls_jsonl": {
       "http_200_calls": 395,

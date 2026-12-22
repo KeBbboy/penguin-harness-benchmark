@@ -677,6 +677,62 @@ class TestRunEvalStageResume(unittest.TestCase):
                     self.assertEqual(rec["session_id"], saved_sids[arm])
                     self.assertEqual(rec["stages"][1]["session_id"], saved_sids[arm])
 
+    def test_penguin_timeout_is_terminal_and_unchanged(self) -> None:
+        import importlib.util
+        from unittest.mock import Mock
+
+        spec = importlib.util.spec_from_file_location("run_eval_timeout_test", RUN_EVAL_PATH)
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = module
+        spec.loader.exec_module(module)
+        case = {"id": "B50-007", "messages": [{"role": "user", "content": "test"}]}
+        path = self.out_dir / "test" / "B" / "repeat-1" / "B50-007.json"
+        server = Mock()
+        server.run_stage.return_value = {
+            "text": "", "status": "running", "timed_out": True,
+            "error": "status=running rc=0", "session_id": "original-session",
+            "duration_ms": 180000,
+        }
+        server.read_session_trace_stats.return_value = {"input_tokens": 71481}
+        first = module.run_penguin_case(case, "B", 1, "model", server, self.out_dir, 180, path)
+        saved = path.read_bytes()
+        second = module.run_penguin_case(case, "B", 1, "model", server, self.out_dir, 180, path)
+        self.assertEqual(server.run_stage.call_count, 1)
+        self.assertEqual(path.read_bytes(), saved)
+        self.assertEqual(first, second)
+        self.assertEqual(second["session_id"], "original-session")
+        self.assertEqual(second["stages"][0]["duration_ms"], 180000)
+        self.assertEqual(second["trace_stats"]["input_tokens"], 71481)
+
+    def test_timeout_without_error_stops_followup_and_resume(self) -> None:
+        import importlib.util
+        from unittest.mock import Mock
+
+        spec = importlib.util.spec_from_file_location("run_eval_timeout_followup_test", RUN_EVAL_PATH)
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = module
+        spec.loader.exec_module(module)
+        case = {"id": "B50-007", "messages": [{"role": "user", "content": "test"}],
+                "events_after_reply": [{"content": "followup"}]}
+        for timed_stage in (1, 2):
+            with self.subTest(timed_stage=timed_stage):
+                path = self.out_dir / str(timed_stage) / "B50-007.json"
+                server = Mock()
+                ok = {"text": "answer", "status": "completed", "timed_out": False,
+                      "error": None, "session_id": "original", "duration_ms": 10}
+                timeout = {"text": "", "status": "running", "timed_out": True,
+                           "error": None, "session_id": "original", "duration_ms": 180000}
+                server.run_stage.side_effect = [timeout] if timed_stage == 1 else [ok, timeout]
+                server.read_session_trace_stats.return_value = {}
+                first = module.run_penguin_case(case, "B", 1, "model", server, self.out_dir, 180, path)
+                saved = path.read_bytes()
+                second = module.run_penguin_case(case, "B", 1, "model", server, self.out_dir, 180, path)
+                self.assertEqual(server.run_stage.call_count, timed_stage)
+                self.assertEqual(path.read_bytes(), saved)
+                self.assertEqual(first, second)
+                self.assertFalse(first["complete"])
+                self.assertEqual(first["error"], "stage timed out")
+
     def test_silent_followup_on_b50_046_counts_as_complete(self) -> None:
         # Rule 3 permits silence (empty reply) on B50-046 duplicate follow-up; it must be treated as complete on resume.
         with MockOpenAIServer() as mock_api:
