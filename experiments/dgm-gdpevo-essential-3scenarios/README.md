@@ -124,7 +124,7 @@ python3 experiments/dgm-gdpevo-essential-3scenarios/render_modifier_prompt.py \
   --gdpevo-dir "$GDPEVO_DIR" \
   --parent-tar "$STATE_TAR" \
   --parent-variant v1 \
-  --case-scores '{"train_001":100.0,"train_002":91.67,"train_003":82.58,"train_004":100.0,"train_005":100.0}' \
+  --case-scores '{"train_001":100.0,"train_002":91.67,"train_003":91.67,"train_004":90.91,"train_005":100.0}' \
   --out modifier_prompt.txt
 
 # C. Run the DGM Modifier (host PenguinHarness 0.2.20 server + empty workspace) to propose

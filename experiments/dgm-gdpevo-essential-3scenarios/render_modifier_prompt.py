@@ -82,7 +82,7 @@ def main() -> None:
     ap.add_argument(
         "--case-scores",
         required=True,
-        help='JSON object or path to JSON file mapping train_001..train_005 to 0-100 scores, e.g. \'{"train_001":100,"train_002":91.67,"train_003":82.58,"train_004":100,"train_005":100}\'',
+        help='JSON object or path to JSON file mapping train_001..train_005 to 0-100 scores, e.g. \'{"train_001":100,"train_002":91.67,"train_003":91.67,"train_004":90.91,"train_005":100}\'',
     )
     ap.add_argument("--change-summary", default="initial harness package (H_0)")
     ap.add_argument("--out", type=Path, default=Path("modifier_prompt.txt"), help="Output path (default: modifier_prompt.txt)")
