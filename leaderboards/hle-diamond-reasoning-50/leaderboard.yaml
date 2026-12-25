@@ -1,23 +1,24 @@
-# Scope: HLE-Diamond Reasoning-50 paired Test evaluation (3 repetitions x 25 tasks = 75 attempts per arm).
-# Selection used fixed-25: Epoch 2 tied the stock current and was not accepted by the strict gate;
-# it was separately frozen as the best non-empty candidate. Test arms differed in installed state;
-# the archived read instruction was not observed in recorded system prompts. See experiment README.
+# Scope: HLE-Diamond Reasoning-50 Plan A paired Test evaluation (3 repetitions x 25 tasks = 75 attempts per arm, 20261225).
+# Both arms unpack fixed PenguinHarness 0.2.20 Agent State archives containing stock system_config.yaml and the identical
+# shared AGENTS.md reading prompt (skillopt-rsi-toolkit@0.2.0 initialization.md). Pre-fixed strict-improvement Train selection
+# (score > current, ties retain current) evaluated S0 (68.00% fixed-25; 69.57% valid-completed) + 6 Fast/Slow epoch candidates
+# (52.00%-64.00% fixed-25), rejected all 6 post-S0 edits, and froze S0 (skills/hle-reasoning/SKILL.md, 449 B, sha256 1f4510bc...).
+# Thus the paired delta isolates the installed S0 Skill (protected from regression by the strict gate; read in 69/75 Evolved Test
+# trials) vs. the shared-prompt no-Skill Baseline (0/75 reads), NOT multi-epoch text edits beyond S0.
+# Preserved pre-fix 20261214 control records remain intact under experiments/hle-diamond-reasoning-50/*-20261214/.
 #
 # Scoring denominator & execution-failure note (per hle-diamond grading policy):
-#   All 900s solver timeouts (timed_out=true, status=timeout, run_status=running) are recorded as execution failures
-#   (score: null, error_reason set in attempt-*.yaml), NOT as valid zero scores. All 275 Train+Test trials had
-#   0 completed-no-answer cases and 0 grading failures.
-#
-#   - Stock Baseline: 72/75 valid completed (per-rep denominators 24, 23, 25; 48 correct, 24 wrong),
-#     3/75 execution failures (900s timeouts), 0 grading failures.
-#     score_mean (valid-answered per-rep mean +/- SD) = 66.68% +/- 3.64% (pooled 48/72 = 66.67%);
-#     fixed-25 reference (timeouts=0) = 64.00% +/- 4.00% (48/75); pass@3 = 80.00% (20/25).
-#   - Frozen SkillOpt (Epoch 2): 69/75 valid completed (per-rep denominators 23, 24, 22; 47 correct, 22 wrong),
-#     6/75 execution failures (900s timeouts), 0 grading failures.
-#     score_mean (valid-answered per-rep mean +/- SD) = 67.95% +/- 6.16% (pooled 47/69 = 68.12%);
-#     fixed-25 reference (timeouts=0) = 62.67% +/- 8.33% (47/75); pass@3 = 76.00% (19/25).
-#   - On the 66/75 jointly completed (both-valid) pairs, both arms scored 45/66 (68.18%; 4 wrong->right, 4 right->wrong).
-#     See experiments/hle-diamond-reasoning-50/hle-diamond-reasoning-50-skillopt-wuddy-deepseek-flash-1017-20261214/README.md.
+#   All 900s solver timeouts are recorded as execution failures (score: null, error_reason set in attempt-*.yaml),
+#   NOT as valid zero scores. Across all 325 retained Train+Test trials: 0 completed-empty cases and 0 grading failures.
+#   - Fixed-State Baseline (20261225): 68/75 valid completed (per-rep [22, 22, 24]; 46 correct),
+#     7/75 execution failures (900s timeouts: [3, 3, 1]), 0 grading failures.
+#     score_mean (valid-answered per-rep mean +/- SD) = 67.55% +/- 3.64% (pooled 46/68 = 67.65%);
+#     fixed-25 reference (timeouts=0) = 61.33% +/- 6.11% (46/75); pass@3 = 76.00%.
+#   - Frozen SkillOpt (20261225, S0): 72/75 valid completed (per-rep [25, 22, 25]; 53 correct),
+#     3/75 execution failures (900s timeouts: [0, 3, 0]), 0 grading failures.
+#     score_mean (valid-answered per-rep mean +/- SD) = 73.94% +/- 7.11% (pooled 53/72 = 73.61%);
+#     fixed-25 reference (timeouts=0) = 70.67% +/- 2.31% (53/75); pass@3 = 84.00%.
+#   - See experiments/hle-diamond-reasoning-50/hle-diamond-reasoning-50-skillopt-wuddy-deepseek-flash-1017-20261225/README.md.
 leaderboard_id: hle-diamond-reasoning-50
 status: draft
 title: HLE-Diamond (Reasoning 50)
@@ -26,9 +27,9 @@ author:
   name: KeBbboy
   homepage: https://github.com/KeBbboy
 values:
-- experiment_id: hle-diamond-reasoning-50-skillopt-wuddy-deepseek-flash-1017-20261214
+- experiment_id: hle-diamond-reasoning-50-skillopt-wuddy-deepseek-flash-1017-20261225
   phase: test
   metric: score_mean
-- experiment_id: hle-diamond-reasoning-50-baseline-wuddy-deepseek-flash-1017-20261214
+- experiment_id: hle-diamond-reasoning-50-baseline-wuddy-deepseek-flash-1017-20261225
   phase: test
   metric: score_mean

@@ -1,5 +1,7 @@
 # HLE-Diamond Reasoning-50 Evaluation: PenguinHarness 0.2.20 + SkillOpt (`DeepSeek-V4.1-Flash-1017`, `thinking=max`)
 
+> **Preserved Pre-Fix Control Record (`20261214`)**: Per PR #82 review, this directory and [`../hle-diamond-reasoning-50-baseline-wuddy-deepseek-flash-1017-20261214/`](../hle-diamond-reasoning-50-baseline-wuddy-deepseek-flash-1017-20261214/) are retained unchanged as the pre-fix control (`frozen-state.tar.gz` without `system_config.yaml`, `0/75` `SKILL.md` reads). For the full Plan A re-run with fixed Agent State packaging (`system_config.yaml` + shared `AGENTS.md`), published strict-improvement selection, and verified Train (`160/175`) & Test (`69/75`) `SKILL.md`-read traces, see [`../hle-diamond-reasoning-50-skillopt-wuddy-deepseek-flash-1017-20261225/README.md`](../hle-diamond-reasoning-50-skillopt-wuddy-deepseek-flash-1017-20261225/README.md).
+
 Related:
 - Community Quest: https://github.com/Prism-Shadow/penguin-harness-community/issues/113
 - Experiment Pre-Registration (filed prior to Test): https://github.com/Prism-Shadow/penguin-harness-benchmark/issues/81
